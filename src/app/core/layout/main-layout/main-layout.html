@@ -1,0 +1,76 @@
+<div class="app-container">
+  <aside class="sidebar" aria-label="Navegação lateral">
+    <a class="brand" routerLink="/" aria-label="ByGege, início">
+      <span class="brand-wordmark">ByGege</span>
+    </a>
+
+    <nav class="navigation" aria-label="Navegação principal">
+      <ul class="navigation-list">
+        @for (item of navItems; track item.label) {
+          <li>
+            @if (item.route) {
+              <a class="nav-item nav-item--active" [routerLink]="item.route" aria-current="page">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path [attr.d]="item.iconPath" />
+                </svg>
+                <span>{{ item.label }}</span>
+              </a>
+            } @else {
+              <span class="nav-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path [attr.d]="item.iconPath" />
+                </svg>
+                <span>{{ item.label }}</span>
+              </span>
+            }
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <footer class="sidebar-footer">
+      <span class="nav-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path [attr.d]="settingsIconPath" />
+        </svg>
+        <span>Configurações</span>
+      </span>
+    </footer>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div class="search-display" role="img" aria-label="Busca, indisponível nesta etapa">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="10.8" cy="10.8" r="6.3" />
+          <path d="m15.5 15.5 4.2 4.2" />
+        </svg>
+        <span>Buscar</span>
+        <kbd>Ctrl K</kbd>
+      </div>
+
+      <div class="header-actions">
+        <span class="notification-display" role="img" aria-label="Notificações, indisponíveis nesta etapa">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+            <path d="M10 21h4" />
+          </svg>
+        </span>
+
+        <div class="profile-display" aria-label="Perfil">
+          <span class="profile-avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+              <circle cx="12" cy="8" r="3.2" />
+              <path d="M5.5 20a6.5 6.5 0 0 1 13 0" />
+            </svg>
+          </span>
+          <span class="profile-label">Perfil</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="page-content" aria-label="Conteúdo da página">
+      <router-outlet />
+    </section>
+  </main>
+</div>

@@ -1,0 +1,23 @@
+<section class="summary" aria-labelledby="summary-title">
+  <header class="section-heading">
+    <h2 id="summary-title">Sua semana em resumo</h2>
+    <p>{{ period }}</p>
+  </header>
+
+  <div class="metric-grid">
+    @for (metric of metrics; track metric.label) {
+      <article class="metric-card">
+        <span class="metric-icon" [class]="'metric-icon metric-icon--' + metric.tone" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false">
+            <path [attr.d]="metric.iconPath" />
+          </svg>
+        </span>
+        <div class="metric-copy">
+          <p>{{ metric.label }}</p>
+          <strong>{{ metric.value }}</strong>
+          <span>{{ metric.detail }}</span>
+        </div>
+      </article>
+    }
+  </div>
+</section>

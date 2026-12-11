@@ -1,0 +1,72 @@
+<section class="retrospective-page" aria-labelledby="retrospective-title">
+  <a class="back-link" routerLink="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="m14.5 5-7 7 7 7M8 12h13" />
+    </svg>
+    <span>Voltar ao painel</span>
+  </a>
+
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Um espaço para olhar com carinho</p>
+      <h1 id="retrospective-title">Retrospectiva semanal</h1>
+      <p class="page-intro">Reconheça o que viveu e acolha o caminho que está construindo.</p>
+    </div>
+
+    <div class="period-card">
+      <span class="period-label">Período da semana</span>
+      <strong>{{ period }}</strong>
+      <span class="content-label">{{ contentLabel }}</span>
+    </div>
+  </header>
+
+  <div class="retrospective-grid">
+    <article class="reflection-card reflection-card--achievements" aria-labelledby="achievements-title">
+      <span class="card-mark card-mark--sage" aria-hidden="true"></span>
+      <p class="eyebrow">Reconheça seus passos</p>
+      <h2 id="achievements-title">Pequenas conquistas</h2>
+      <ul class="reflection-list">
+        @for (achievement of achievements; track achievement) {
+          <li>{{ achievement }}</li>
+        }
+      </ul>
+    </article>
+
+    <article class="reflection-card reflection-card--moments" aria-labelledby="moments-title">
+      <span class="card-mark card-mark--lavender" aria-hidden="true"></span>
+      <p class="eyebrow">Guarde o que fez bem</p>
+      <h2 id="moments-title">Momentos especiais</h2>
+      @for (moment of specialMoments; track moment) {
+        <p class="card-copy">{{ moment }}</p>
+      }
+    </article>
+
+    <article class="reflection-card reflection-card--learning" aria-labelledby="learning-title">
+      <span class="card-mark card-mark--terracotta" aria-hidden="true"></span>
+      <p class="eyebrow">Com curiosidade e gentileza</p>
+      <h2 id="learning-title">O que estou aprendendo</h2>
+      @for (learning of learnings; track learning) {
+        <p class="card-copy">{{ learning }}</p>
+      }
+    </article>
+
+    <article class="reflection-card reflection-card--personal" aria-labelledby="personal-title">
+      <p class="eyebrow">Um momento de pausa</p>
+      <h2 id="personal-title">Minha reflexão pessoal</h2>
+      <blockquote>{{ personalReflection }}</blockquote>
+    </article>
+
+    <article class="reflection-card reflection-card--intentions" aria-labelledby="intentions-title">
+      <p class="eyebrow">Sem pressa, no seu ritmo</p>
+      <h2 id="intentions-title">Intenções para a próxima semana</h2>
+      <ul class="intention-list">
+        @for (intention of intentions; track intention) {
+          <li>
+            <span class="intention-mark" aria-hidden="true"></span>
+            <span>{{ intention }}</span>
+          </li>
+        }
+      </ul>
+    </article>
+  </div>
+</section>

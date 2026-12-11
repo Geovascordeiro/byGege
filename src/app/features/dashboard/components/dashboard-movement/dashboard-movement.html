@@ -1,0 +1,25 @@
+<section class="panel movement" aria-labelledby="movement-title">
+  <header class="panel-heading">
+    <div>
+      <p class="eyebrow">Seu corpo, seu ritmo</p>
+      <h2 id="movement-title">Saúde e movimento</h2>
+    </div>
+    <span class="period-tag">Esta semana</span>
+  </header>
+
+  <div class="movement-summary">
+    <strong>12,4 <span>km</span></strong>
+    <p>de movimento ao longo da semana</p>
+  </div>
+
+  <div class="activity-chart" role="img" aria-label="Atividade física distribuída pelos sete dias da semana">
+    @for (day of days; track day.label) {
+      <div class="chart-day">
+        <div class="bar-track">
+          <span class="bar" [style.height.%]="day.minutes"></span>
+        </div>
+        <span class="day-label">{{ day.label }}</span>
+      </div>
+    }
+  </div>
+</section>

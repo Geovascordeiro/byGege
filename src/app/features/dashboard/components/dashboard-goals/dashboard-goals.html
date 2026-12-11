@@ -1,0 +1,30 @@
+<section class="panel goals" aria-labelledby="goals-title">
+  <header class="panel-heading">
+    <div>
+      <p class="eyebrow">Pequenos passos também contam</p>
+      <h2 id="goals-title">Crescendo nas metas</h2>
+    </div>
+  </header>
+
+  <ul class="goal-list">
+    @for (goal of goals; track goal.label) {
+      <li class="goal">
+        <div class="goal-heading">
+          <span>{{ goal.label }}</span>
+          <span>{{ goal.detail }}</span>
+        </div>
+        <div
+          class="progress-track"
+          role="progressbar"
+          [attr.aria-label]="goal.label"
+          [attr.aria-valuenow]="goal.progress"
+          aria-valuemin="0"
+          aria-valuemax="100">
+          <span [style.width.%]="goal.progress"></span>
+        </div>
+      </li>
+    }
+  </ul>
+
+  <p class="encouragement">Sem pressa: cada passo tem seu valor.</p>
+</section>

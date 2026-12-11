@@ -1,0 +1,31 @@
+<section class="reflection" aria-label="Retrospectiva semanal">
+  <article class="reflection-highlights">
+    <header class="section-heading">
+      <p class="eyebrow">Um olhar com carinho</p>
+      <h2>O que você cultivou nesta semana</h2>
+    </header>
+
+    <div class="highlight-list">
+      @for (highlight of highlights; track highlight.title) {
+        <div class="highlight" [class]="'highlight highlight--' + highlight.tone">
+          <span class="highlight-mark" aria-hidden="true"></span>
+          <div>
+            <h3>{{ highlight.title }}</h3>
+            <p>{{ highlight.text }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </article>
+
+  <article class="reflection-note">
+    <p class="eyebrow">Prévia da reflexão pessoal</p>
+    <h2>O que ficou da semana?</h2>
+    <p class="reflection-copy">{{ reflectionPreview }}</p>
+    <a
+      class="retrospective-action"
+      routerLink="/retrospectiva">
+      Ver retrospectiva completa
+    </a>
+  </article>
+</section>

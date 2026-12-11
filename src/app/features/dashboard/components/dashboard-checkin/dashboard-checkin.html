@@ -1,0 +1,62 @@
+<section class="panel checkin" aria-labelledby="checkin-title">
+  <header class="panel-heading">
+    <div>
+      <p class="eyebrow">Um momento seu</p>
+      <h2 id="checkin-title">Como você está hoje?</h2>
+    </div>
+    <span class="sun-mark" aria-hidden="true">✦</span>
+  </header>
+
+  <form class="checkin-form" (submit)="saveCheckin($event)">
+    <p class="prompt">Escolha o que mais combina com o seu momento.</p>
+
+    <fieldset class="mood-fieldset">
+      <legend class="visually-hidden">Como você está se sentindo?</legend>
+      <div class="mood-list">
+        @for (mood of moods; track mood.label) {
+          <label class="mood-option" [class.mood-option--selected]="selectedMood === mood.label">
+            <input
+              class="mood-input"
+              type="radio"
+              name="mood"
+              [value]="mood.label"
+              [checked]="selectedMood === mood.label"
+              (change)="selectMood(mood.label)"
+              required>
+            <span class="mood-face" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <circle cx="12" cy="12" r="9" />
+                <circle cx="9" cy="10" r="0.8" class="eye" />
+                <circle cx="15" cy="10" r="0.8" class="eye" />
+                <path [attr.d]="mood.expression" />
+              </svg>
+            </span>
+            <span>{{ mood.label }}</span>
+          </label>
+        }
+      </div>
+    </fieldset>
+
+    <label class="reflection-label" for="checkin-reflection">
+      <span>Quer compartilhar algo sobre esse momento?</span>
+      <span class="optional-label">Opcional</span>
+    </label>
+    <textarea
+      id="checkin-reflection"
+      name="reflection"
+      rows="3"
+      maxlength="300"
+      [value]="reflection"
+      (input)="updateReflection($event)"
+      placeholder="Escreva aqui, se quiser..."></textarea>
+
+    <div class="form-footer">
+      <p class="gentle-note">Todo sentimento tem espaço aqui.</p>
+      <button type="submit" [disabled]="selectedMood === null">Salvar check-in</button>
+    </div>
+
+    @if (saveStatus) {
+      <p class="save-status" role="status">{{ saveStatus }}</p>
+    }
+  </form>
+</section>

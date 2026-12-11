@@ -1,0 +1,25 @@
+<section class="panel routine" aria-labelledby="routine-title">
+  <header class="panel-heading">
+    <div>
+      <p class="eyebrow">Com gentileza</p>
+      <h2 id="routine-title">Rotina de hoje</h2>
+    </div>
+    <span class="count">2 de 4</span>
+  </header>
+
+  <ul class="task-list">
+    @for (task of tasks; track task.label) {
+      <li class="task" [class.task--completed]="task.completed">
+        <span class="task-check" [class.task-check--completed]="task.completed" aria-hidden="true">
+          @if (task.completed) {
+            <svg viewBox="0 0 16 16" focusable="false">
+              <path d="m3.5 8 3 3 6-6" />
+            </svg>
+          }
+        </span>
+        <span class="task-label">{{ task.label }}</span>
+        <time>{{ task.time }}</time>
+      </li>
+    }
+  </ul>
+</section>
